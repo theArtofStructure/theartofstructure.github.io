@@ -2,3 +2,39 @@
 layout: home
 author_profile: true
 ---
+
+<audio id="bgm" autoplay loop preload="auto">
+  <source src="{{ '/assets/audio/music.mp3' | relative_url }}" type="audio/mpeg">
+</audio>
+
+<script>
+  const bgm = document.getElementById('bgm');
+
+  // 尝试自动播放
+  function tryPlay() {
+    bgm.play().catch(function() {
+      // 自动播放被拦截，就等用户点击
+      console.log('自动播放被浏览器拦截，等待用户点击');
+    });
+  }
+
+  // 页面加载后立刻尝试
+  tryPlay();
+
+  // 用户第一次点击/触摸页面时再试一次（保证能播）
+  document.addEventListener('click', tryPlay, { once: true });
+  document.addEventListener('touchstart', tryPlay, { once: true });
+</script>
+说明：
+有些用户（尤其是经常访问你网站的人）可能会成功自动播放
+大部分新访客还是需要点击一下页面才会出声音
+这已经是目前能做到的最好效果了
+把上面的代码替换进你的 index.html 保存后测试一下。
+
+如果你能接受“页面上放一个很小的播放/暂停按钮”（不显示完整播放器），体验会好很多，需要的话我也可以给你那种版本。
+
+
+
+
+
+10 sources
