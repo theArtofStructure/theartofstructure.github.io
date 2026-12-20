@@ -27,6 +27,32 @@ layout: compress
     </div>
 
     {% include scripts.html %}
+<!-- Hidden Background Music -->
+<audio id="bgMusic" autoplay loop preload="auto">
+    <source src="/assets/audio/muisc.mp3" type="audio/mpeg">
+</audio>
 
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const music = document.getElementById("bgMusic");
+
+    music.volume = 0.2;
+
+    // Try autoplay
+    music.play().catch(() => {
+        console.log("Autoplay blocked");
+    });
+
+    // Play after first user interaction
+    function startMusic() {
+        if (music.paused) {
+            music.play().catch(console.error);
+        }
+    }
+
+    document.addEventListener("click", startMusic, { once: true });
+    document.addEventListener("keydown", startMusic, { once: true });
+});
+</script>
   </body>
 </html>
