@@ -33,26 +33,44 @@ layout: compress
 </audio>
 
 <script>
-document.addEventListener("DOMContentLoaded", function() {
+(function () {
     const music = document.getElementById("bgMusic");
 
-    music.volume = 0.2;
+    if (!music) return;
 
-    // Try autoplay
-    music.play().catch(() => {
-        console.log("Autoplay blocked");
-    });
+    music.volume = 0.3;
 
-    // Play after first user interaction
-    function startMusic() {
-        if (music.paused) {
-            music.play().catch(console.error);
+    function playMusic() {
+        if (!music.paused) {
+            removeListeners();
+            return;
         }
+
+        music.play()
+            .then(removeListeners)
+            .catch(error => {
+                console.log("Music playback blocked:", error);
+            });
     }
 
-    document.addEventListener("click", startMusic, { once: true });
-    document.addEventListener("keydown", startMusic, { once: true });
-});
+    function removeListeners() {
+        document.removeEventListener("touchend", playMusic);
+        document.removeEventListener("click", playMusic);
+        document.removeEventListener("keydown", playMusic);
+    }
+
+    // Try autoplay
+    playMusic();
+
+    // Mobile touchscreen
+    document.addEventListener("touchend", playMusic);
+
+    // Desktop and mobile click
+    document.addEventListener("click", playMusic);
+
+    // Keyboard interaction
+    document.addEventListener("keydown", playMusic);
+})();
 </script>
   </body>
 </html>
