@@ -1,15 +1,4 @@
----
-layout: compress
----
-
-{% include base_path %}
-
-<!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
+ </head>
 
   <body>
 
@@ -27,50 +16,5 @@ layout: compress
     </div>
 
     {% include scripts.html %}
-<!-- Hidden Background Music -->
-<audio id="bgMusic" autoplay loop preload="auto">
-    <source src="/assets/audio/muisc.mp3" type="audio/mpeg">
-</audio>
-
-<script>
-(function () {
-    const music = document.getElementById("bgMusic");
-
-    if (!music) return;
-
-    music.volume = 0.3;
-
-    function playMusic() {
-        if (!music.paused) {
-            removeListeners();
-            return;
-        }
-
-        music.play()
-            .then(removeListeners)
-            .catch(error => {
-                console.log("Music playback blocked:", error);
-            });
-    }
-
-    function removeListeners() {
-        document.removeEventListener("touchend", playMusic);
-        document.removeEventListener("click", playMusic);
-        document.removeEventListener("keydown", playMusic);
-    }
-
-    // Try autoplay
-    playMusic();
-
-    // Mobile touchscreen
-    document.addEventListener("touchend", playMusic);
-
-    // Desktop and mobile click
-    document.addEventListener("click", playMusic);
-
-    // Keyboard interaction
-    document.addEventListener("keydown", playMusic);
-})();
-</script>
   </body>
 </html>
